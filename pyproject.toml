@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "infisical-secret-client"
-version = "2026.11.08.1"
+version = "2026.11.30.15"
 description = "Small dependency-free client for self-hosted Infisical secrets"
 requires-python = ">=3.10"
 license = {text = "MIT"}

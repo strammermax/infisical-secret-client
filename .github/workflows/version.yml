@@ -1,7 +1,7 @@
 name: Version
 
 # Every push to main is a release: bump VERSION to a calendar version
-# (YYYY.MM.DD.N, Europe/Amsterdam), commit it and tag v<VERSION>.
+# (YYYY.MM.DD.<aantal commits>, Europe/Amsterdam), commit it and tag v<VERSION>.
 # Same scheme as Myscripts-proxmox. Pushes made with GITHUB_TOKEN do not start
 # other workflows, so the bump commit does not trigger itself or a deploy.
 # Template: D:\Project\windowsscripts\templates\version-bump.yml
@@ -41,10 +41,9 @@ jobs:
              && ! git diff --quiet "$BEFORE" "$AFTER" -- VERSION; then
             new="$cur"
             echo "VERSION was changed in this push; tagging it as is."
-          elif [[ "$cur" =~ ^${today//./\\.}\.([0-9]+)$ ]]; then
-            new="${today}.$((10#${BASH_REMATCH[1]} + 1))"
           else
-            new="${today}.1"
+            # Laatste getal = aantal commits (doorlopend), inclusief deze versiecommit
+            new="${today}.$(( $(git rev-list --count HEAD) + 1 ))"
           fi
           echo "$new" > VERSION
 
